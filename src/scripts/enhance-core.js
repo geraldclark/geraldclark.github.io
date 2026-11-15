@@ -343,7 +343,7 @@ export function initMobileMenu() {
         setActiveNavSection(hashMatch[1], document);
         scrollToNavSection(hashMatch[1], document);
         pinNavSection(hashMatch[1], document);
-      } else if (href === '/' || href === '') {
+      } else if ((href === '/' || href === '') && pageHasHomeSections(document)) {
         event.preventDefault();
         setActiveNavSection('home', document);
         scrollToNavSection('home', document);
@@ -354,6 +354,7 @@ export function initMobileMenu() {
       }
     }
 
+    dismissStatusBarOverlays(document);
     close();
   });
   document.addEventListener('keydown', (event) => {
@@ -379,6 +380,29 @@ export function initCrmExperienceStat(doc = document, now = new Date()) {
   if (!computed) return;
 
   valueEl.textContent = `${computed.span}+`;
+}
+
+/** True when Terminal can scroll to homepage content on this document. */
+export function pageHasHomeSections(doc = document) {
+  return Boolean(doc.querySelector('.hero-section') || doc.getElementById('about'));
+}
+
+/** Close tab-confirm and image lightbox so status-bar tabs can leave the page cleanly. */
+export function dismissStatusBarOverlays(doc = document) {
+  const closeTabCancel = doc.getElementById('close-tab-cancel-btn');
+  if (closeTabCancel && doc.getElementById('close-tab-modal')?.classList.contains('active')) {
+    closeTabCancel.click();
+  }
+
+  const lightbox = doc.getElementById('project-image-lightbox');
+  if (!lightbox?.classList.contains('active')) return;
+
+  lightbox.classList.remove('active');
+  lightbox.hidden = true;
+  doc.getElementById('project-image-lightbox-img')?.removeAttribute('src');
+  if (!doc.getElementById('mobile-menu-overlay')?.classList.contains('active')) {
+    doc.body.style.overflow = '';
+  }
 }
 
 export function initProjectImageLightbox(doc = document) {
@@ -609,8 +633,8 @@ export function scrollToNavSection(sectionId, doc = document, win = window) {
   win.scrollTo({ top: Math.max(0, targetPosition), behavior: 'smooth' });
 }
 
-/** @param {Document} doc */
-function initNavLinkClicks(doc) {
+/** @param {Document} [doc] */
+export function initNavLinkClicks(doc = document) {
   const dashboard = doc.querySelector('.dashboard');
   if (!dashboard) return;
 
@@ -622,27 +646,31 @@ function initNavLinkClicks(doc) {
       }
       if (e.target.closest('.nav-close-btn')) return;
 
+      dismissStatusBarOverlays(doc);
+
       const href = this.getAttribute('href') || '';
       const sectionId = this.getAttribute('data-section') || '';
       const isHomeHash = href === '/' || href === '';
       const hashMatch = href.match(/^\/#(.+)$/);
       const inPageHash = hashMatch && doc.getElementById(hashMatch[1]);
+      const canScrollHome = pageHasHomeSections(doc);
 
-      if (!isHomeHash && !inPageHash) return;
-
-      e.preventDefault();
       if (isHomeHash || sectionId === 'home') {
+        if (!canScrollHome) return;
+        e.preventDefault();
         setActiveNavSection('home', doc);
         scrollToNavSection('home', doc);
         pinNavSection('home', doc);
         return;
       }
-      if (inPageHash) {
-        const targetId = sectionId || hashMatch[1];
-        setActiveNavSection(targetId, doc);
-        scrollToNavSection(targetId, doc);
-        pinNavSection(targetId, doc);
-      }
+
+      if (!inPageHash) return;
+
+      e.preventDefault();
+      const targetId = sectionId || hashMatch[1];
+      setActiveNavSection(targetId, doc);
+      scrollToNavSection(targetId, doc);
+      pinNavSection(targetId, doc);
     });
   });
 }

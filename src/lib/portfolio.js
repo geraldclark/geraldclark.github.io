@@ -39,6 +39,7 @@ export function formatProjectStatus(status) {
   const key = (status || 'online').toLowerCase();
   if (key === 'online') return 'Online';
   if (key === 'completed') return 'Completed';
+  if (key === 'building') return 'In progress';
   if (key === 'deprecated' || key === 'offline') return 'Deprecated';
   return key.charAt(0).toUpperCase() + key.slice(1);
 }

@@ -21,6 +21,30 @@
   },
   "projects": [
     {
+      "id": "shamrock-renovations",
+      "name": "Shamrock Renovations",
+      "status": "online",
+      "description": "A modern website for Shamrock Renovations LLC, a home renovation company in Carnegie, Pennsylvania. The design puts finished kitchens, baths, and additions first, with clear services, reviews, and a simple way to get in touch. Fast to load, easy to read on a phone, and free of the clutter that usually gets in the way of a good first impression.",
+      "shortDescription": "A modern renovation site that leads with finished work and a clean path to contact.",
+      "tech": [
+        "Astro",
+        "HTML",
+        "CSS"
+      ],
+      "image": "img/shamrock/logo.png",
+      "logo": "img/shamrock/logo.png",
+      "featuredImage": "img/shamrock/home.png",
+      "company": "Codecko, LLC",
+      "start_year": 2026,
+      "end_year": null,
+      "urls": [
+        {
+          "label": "Visit site",
+          "url": "https://shamrockrenovations.net/"
+        }
+      ]
+    },
+    {
       "id": "plugin-advanced-formulas",
       "name": "Upsert® Advanced Formulas",
       "status": "online",

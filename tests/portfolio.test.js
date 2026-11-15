@@ -41,6 +41,7 @@ describe('formatProjectStatus', () => {
   it('returns sentence-case labels', () => {
     expect(formatProjectStatus('online')).toBe('Online');
     expect(formatProjectStatus('completed')).toBe('Completed');
+    expect(formatProjectStatus('building')).toBe('In progress');
     expect(formatProjectStatus('deprecated')).toBe('Deprecated');
     expect(formatProjectStatus('offline')).toBe('Deprecated');
   });

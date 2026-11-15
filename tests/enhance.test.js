@@ -5,13 +5,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   activeNavSectionForScroll,
   activeNavSectionFromViewport,
+  dismissStatusBarOverlays,
   initCloseTab,
   initCrmExperienceStat,
   initMobileMenu,
+  initNavLinkClicks,
   initProjectImageLightbox,
   initProjectSearch,
   initTheme,
   orderedDashboardSections,
+  pageHasHomeSections,
   projectItemMatches,
   reorderContentSections,
   sectionsForNavTab,
@@ -172,6 +175,82 @@ describe('initProjectImageLightbox', () => {
     document.getElementById('project-image-lightbox-close').click();
     expect(overlay.classList.contains('active')).toBe(false);
     expect(preview.hasAttribute('src')).toBe(false);
+  });
+});
+
+describe('pageHasHomeSections', () => {
+  it('is false on project pages without homepage sections', () => {
+    document.body.innerHTML = '<main class="dashboard"></main>';
+    expect(pageHasHomeSections()).toBe(false);
+  });
+
+  it('is true when the homepage hero or about section exists', () => {
+    document.body.innerHTML = '<section class="hero-section"></section>';
+    expect(pageHasHomeSections()).toBe(true);
+  });
+});
+
+describe('initNavLinkClicks', () => {
+  it('lets Terminal navigate away from project pages and closes the lightbox', () => {
+    document.body.innerHTML = `
+      <div class="dashboard">
+        <nav class="status-nav-tabs">
+          <a class="nav-link" href="/" data-section="home">Terminal</a>
+          <a class="nav-link" href="/#about" data-section="about">About.js</a>
+        </nav>
+        <button type="button" data-project-image-lightbox data-full-src="/img/test.png">
+          <img src="/img/test.png" alt="Test shot" />
+        </button>
+        <div class="modal-overlay active" id="project-image-lightbox">
+          <img id="project-image-lightbox-img" src="/img/test.png" alt="" />
+        </div>
+      </div>
+    `;
+    initNavLinkClicks();
+
+    const terminal = document.querySelector('[data-section="home"]');
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+    terminal.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(false);
+    expect(document.getElementById('project-image-lightbox').classList.contains('active')).toBe(
+      false
+    );
+  });
+
+  it('still scrolls Terminal in place on the homepage', () => {
+    document.body.innerHTML = `
+      <div class="dashboard">
+        <nav class="status-nav-tabs">
+          <a class="nav-link" href="/" data-section="home">Terminal</a>
+        </nav>
+        <section class="hero-section" id="top"></section>
+        <section id="about"></section>
+      </div>
+    `;
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    initNavLinkClicks();
+
+    const terminal = document.querySelector('[data-section="home"]');
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+    terminal.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(true);
+    expect(scrollTo).toHaveBeenCalled();
+  });
+});
+
+describe('dismissStatusBarOverlays', () => {
+  it('closes an open image lightbox', () => {
+    document.body.innerHTML = `
+      <div class="modal-overlay active" id="project-image-lightbox">
+        <img id="project-image-lightbox-img" src="/img/test.png" alt="" />
+      </div>
+    `;
+    dismissStatusBarOverlays();
+    expect(document.getElementById('project-image-lightbox').classList.contains('active')).toBe(
+      false
+    );
   });
 });
 
