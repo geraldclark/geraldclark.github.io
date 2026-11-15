@@ -15,7 +15,7 @@ const fixture = buildHeroTerminalContext({
     name: 'Gerald Clark',
     roles: ['CTO', 'Co-Founder', 'Consultant'],
     location: 'Pittsburgh, PA',
-    passion: 'Getting the details right',
+    passion: 'Getting the design right',
     skills: ['Design', 'Development'],
   },
   projects: [
