@@ -12,7 +12,7 @@ describe('about-code', () => {
       roles: ['CTO'],
       location: 'Pittsburgh, PA',
       skills: ['Design'],
-      passion: 'Helping people, and getting the details right',
+      passion: 'Getting the design right',
     });
 
     expect(lines[0].html).toContain('code-comment');
