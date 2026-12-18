@@ -60,53 +60,6 @@ const jsonLd = [personSchema(), websiteSchema(), projectListSchema(projects)];
         />
       </section>
 
-      <section id="about" class="content-section">
-        <div class="section-header">
-          <h2 class="section-title">About.js</h2>
-          <div class="section-line"></div>
-        </div>
-        <p class="section-intro">
-          CTO and co-founder at Upsert, building SugarAI plugins from Pittsburgh since {about.crm_since}.
-        </p>
-        <AboutCodeBlock about={about} />
-      </section>
-
-      <section id="projects" class="content-section">
-        <div class="section-header">
-          <h2 class="section-title">Projects.log</h2>
-          <div class="section-line"></div>
-        </div>
-        <p class="section-intro">
-          SugarAI plugins, client sites, open-source add-ons, and writing.{' '}
-          <a href="/projects/">All {projects.length} projects</a>
-        </p>
-        <div class="projects-grid home-projects-grid" data-home-projects-grid>
-          {
-            projects.map((project, index) => (
-              <div class:list={[index >= HOME_PROJECTS_DESKTOP_INITIAL && 'home-project-extra']}>
-                <ProjectCard project={project} />
-              </div>
-            ))
-          }
-        </div>
-        {
-          extraCount > 0 && (
-            <div class="home-projects-actions">
-              <button
-                type="button"
-                class="home-projects-view-more"
-                data-home-projects-expand
-                data-label-more={`View more (${extraCount})`}
-                data-label-less="Show less"
-                aria-expanded="false"
-              >
-                View more ({extraCount})
-              </button>
-            </div>
-          )
-        }
-      </section>
-
       <section class="stats-grid" aria-label="Portfolio stats">
         <div class="stat-card stat-card--figure">
           <div class="stat-card-heading">
@@ -160,6 +113,53 @@ const jsonLd = [personSchema(), websiteSchema(), projectListSchema(projects)];
           <div class="stat-value stat-value-location">{locationCity}</div>
           {locationRegion && <div class="stat-footer">{locationRegion}</div>}
         </div>
+      </section>
+
+      <section id="about" class="content-section">
+        <div class="section-header">
+          <h2 class="section-title">About.js</h2>
+          <div class="section-line"></div>
+        </div>
+        <p class="section-intro">
+          CTO and co-founder at Upsert, building SugarAI plugins from Pittsburgh since {about.crm_since}.
+        </p>
+        <AboutCodeBlock about={about} />
+      </section>
+
+      <section id="projects" class="content-section">
+        <div class="section-header">
+          <h2 class="section-title">Projects.log</h2>
+          <div class="section-line"></div>
+        </div>
+        <p class="section-intro">
+          SugarAI plugins, client sites, open-source add-ons, and writing.{' '}
+          <a href="/projects/">All {projects.length} projects</a>
+        </p>
+        <div class="projects-grid home-projects-grid" data-home-projects-grid>
+          {
+            projects.map((project, index) => (
+              <div class:list={[index >= HOME_PROJECTS_DESKTOP_INITIAL && 'home-project-extra']}>
+                <ProjectCard project={project} />
+              </div>
+            ))
+          }
+        </div>
+        {
+          extraCount > 0 && (
+            <div class="home-projects-actions">
+              <button
+                type="button"
+                class="home-projects-view-more"
+                data-home-projects-expand
+                data-label-more={`View more (${extraCount})`}
+                data-label-less="Show less"
+                aria-expanded="false"
+              >
+                View more ({extraCount})
+              </button>
+            </div>
+          )
+        }
       </section>
 
       <section id="skills" class="content-section">
