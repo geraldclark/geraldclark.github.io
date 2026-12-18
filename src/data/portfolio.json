@@ -24,8 +24,8 @@
       "id": "shamrock-renovations",
       "name": "Shamrock Renovations",
       "status": "online",
-      "description": "A modern website for Shamrock Renovations LLC, a home renovation company in Carnegie, Pennsylvania. The design puts finished kitchens, baths, and additions first, with clear services, reviews, and a simple way to get in touch. Fast to load, easy to read on a phone, and free of the clutter that usually gets in the way of a good first impression.",
-      "shortDescription": "A modern renovation site that leads with finished work and a clean path to contact.",
+      "description": "A website for Shamrock Renovations LLC, a home renovation company in Carnegie, Pennsylvania. Finished kitchens, baths, and additions come first, with services, reviews, and a way to get in touch. It loads quickly and is easy to read on a phone.",
+      "shortDescription": "A renovation site that leads with finished work and a way to get in touch.",
       "tech": [
         "Astro",
         "HTML",
@@ -1202,7 +1202,7 @@
       "id": "plugin-ip-restriction-manager-sugarcrm",
       "name": "IP Restriction Manager",
       "status": "online",
-      "description": "Open-source security solution allowing SugarCRM administrators to setup restrictive IP ranges for authentication. These ranges can be specific to a user, team, role or combination of all three. IP ranges can be specified in multiple formats including specific IPs, wildcards, CIDR notation, and start-end ranges. The plugin supports multiple platforms (Base, Mobile, All) and provides comprehensive security controls. Even if a hacker is able to steal a user's credentials, with the IP restriction manager, you can block users from accessing your system based on their location - even if they have the correct credentials. This provides an additional layer of security for your SugarCRM instance. The plugin is completely free and open source, licensed under Apache 2.0.",
+      "description": "Open-source SugarCRM plugin that lets administrators limit sign-in to IP ranges for a user, a team, a role, or a combination of the three. A range can be a single IP, a wildcard, CIDR notation, or a start and end address. Platforms are Base, Mobile, and All. You can block a sign-in by location even when the password is correct. Free and open source, under the Apache 2.0 license.",
       "shortDescription": "Open-source security solution allowing administrators to limit IP addresses and platforms for Sugar access.",
       "tech": [
         "PHP",
@@ -1226,7 +1226,7 @@
       "id": "plugin-sugar-field-work-log",
       "name": "Sugar Field Work Log",
       "status": "deprecated",
-      "description": "Custom SugarCRM field type for tracking work logs and time entries. Provides enhanced functionality for logging work activities, time tracking, and work-related data within SugarCRM records. The plugin extends SugarCRM's field capabilities with a specialized work log field type that can be used across modules to track work activities, time spent, and related work information. This field type integrates seamlessly with SugarCRM's Studio, allowing administrators to add work log fields to any stock or custom module.",
+      "description": "A custom SugarCRM field for work logs and time spent on a record. Administrators add it in Studio to any stock or custom module.",
       "shortDescription": "Custom SugarCRM field type for tracking work logs and time entries across modules.",
       "tech": [
         "PHP",
@@ -1250,7 +1250,7 @@
       "id": "plugin-sugar-repairs-module",
       "name": "Sugar Repairs Module",
       "status": "deprecated",
-      "description": "Administrative module for SugarCRM that provides repair and maintenance functionality. This module enables administrators to perform system repairs, maintenance tasks, and diagnostic operations within the SugarCRM interface. The Repairs Module offers comprehensive tools for maintaining SugarCRM instance health, performing database repairs, clearing caches, rebuilding relationships, and executing other critical maintenance operations. It provides a centralized interface for common administrative tasks that would otherwise require command-line access or manual database operations. This project is deprecated as we were able to get the worklog field concept merged into the core SugarCRM product as the comment log",
+      "description": "An admin module for repairs and maintenance inside SugarCRM: database repairs, cache clears, relationship rebuilds, and other jobs that otherwise need the command line or a direct database edit. Deprecated. We got the work log field concept merged into core SugarCRM as the comment log.",
       "shortDescription": "Administrative module providing repair and maintenance functionality for SugarCRM instances.",
       "tech": [
         "PHP",
@@ -1274,7 +1274,7 @@
       "id": "plugin-sugar-instance-packager",
       "name": "Sugar Instance Packager",
       "status": "deprecated",
-      "description": "Development and deployment tool for packaging SugarCRM instances for migration, backup, or deployment purposes. The Instance Packager allows administrators and developers to create complete packages of SugarCRM instances including customizations, modules, configurations, and data. This tool streamlines the process of moving SugarCRM instances between environments, creating backups, and deploying customizations. It provides comprehensive packaging capabilities that ensure all custom code, configurations, and data are properly captured and can be reliably deployed to other environments.",
+      "description": "Packages a SugarCRM instance, including customizations, modules, configuration, and data, so it can be moved, backed up, or deployed to another environment.",
       "shortDescription": "Development tool for packaging SugarCRM instances for migration, backup, or deployment.",
       "tech": [
         "PHP",
@@ -1298,7 +1298,7 @@
       "id": "plugin-sugarcrm-portal",
       "name": "SugarCRM Portal",
       "status": "deprecated",
-      "description": "Designed, developed, and integrated an internal SugarCRM instance with a custom customer-facing SugarCRM instance. This comprehensive portal solution enables customers to communicate directly with SugarCRM support teams to get assistance and view their data usage information. The integration seamlessly connects internal support operations with customer-facing interfaces, providing a unified experience for customer service and support interactions. The portal includes custom modules, workflows, and integrations that allow customers to access their account information, submit support requests, track ticket status, and monitor their SugarCRM instance usage metrics. This solution streamlines customer support operations while providing customers with self-service capabilities and transparent access to their account data.",
+      "description": "I designed and built a customer-facing SugarCRM instance and connected it to the internal one. Customers can reach SugarCRM support, see their account, submit a request, track a ticket, and check instance usage. The portal has its own modules, workflows, and integrations. Support works in the internal instance. Customers use the portal.",
       "shortDescription": "Custom customer-facing portal integrated with internal SugarCRM for support communication and data usage viewing.",
       "tech": [
         "PHP",
@@ -1323,7 +1323,7 @@
       "id": "plugin-sugarcrm-support-site",
       "name": "SugarCRM Support Site",
       "status": "completed",
-      "description": "Designed and implemented a comprehensive Content Management System (CMS) for the internal knowledge team to write and publish content to the SugarCRM support site. This system automated critical content management processes including versioning, editioning, and in some cases, content for developer documentation. The CMS streamlines the content creation and publishing workflow, enabling the knowledge team to efficiently manage documentation, support articles, and technical content. The system includes automated version control for documentation, edition-specific content management, and sophisticated content generation capabilities that can automatically create complex content. This solution significantly improved the efficiency of content creation and maintenance while ensuring consistency and accuracy across all published materials.",
+      "description": "A CMS for the internal knowledge team to write and publish the SugarCRM support site. It versions content, handles editions, and in some cases generates developer documentation. The team uses it for documentation, support articles, and technical content. Writing and updating that material got much faster, and the published pages stayed consistent and accurate.",
       "shortDescription": "CMS designed and implemented for internal knowledge team to write and publish content.",
       "tech": [
         "PHP",
@@ -1349,7 +1349,7 @@
       "id": "plugin-sugarcrm-support-tooling",
       "name": "SugarCRM Support Tooling",
       "status": "deprecated",
-      "description": "Designed and implemented comprehensive customizations for the Sugar Support team to help them interact with customers and manage their case load more effectively. This suite of internal tools included a revolutionary Support Dashboard that provided support agents with a unified view of customer interactions, case management, and workflow optimization. The Support Dashboard featured innovative design patterns and user experience concepts that later became the inspiration for the Sales and Service Console views found in SugarCRM Today. The tooling solution streamlined support operations by providing agents with quick access to customer history, case details, related records, and actionable insights. The system improved case resolution times, enhanced customer satisfaction, and established new paradigms for console-based CRM interfaces that would influence the future direction of SugarCRM's product development.",
+      "description": "I built tools so the Sugar Support team could work with customers and manage their cases. The Support Dashboard showed customer history, the case, and related records in one view. That dashboard later inspired the Sales and Service Console views in SugarCRM Today. Case resolution times improved, and so did customer satisfaction.",
       "shortDescription": "Customizations for Sugar Support team including a Support Dashboard that inspired Sales and Service Console views in SugarCRM Today.",
       "tech": [
         "PHP",
@@ -1369,8 +1369,8 @@
       "id": "sugarcrm-developer-certification-test",
       "name": "SugarCRM Developer Certification",
       "status": "completed",
-      "description": "Contributed to the development and writing of the SugarCRM Developer Certification test in 2015. This comprehensive certification examination was designed to validate developers' knowledge and expertise in SugarCRM platform development, including customizations, module development, API usage, and best practices. The certification test covered critical areas such as SugarCRM architecture, data relationships, workflow automation, custom modules, API integration, and security considerations. This certification program helped establish industry standards for SugarCRM development expertise and provided developers with a recognized credential to demonstrate their proficiency in the platform.",
-      "shortDescription": "Contributed to writing the SugarCRM Developer Certification test, establishing industry standards for SugarCRM development expertise.",
+      "description": "I helped write the SugarCRM Developer Certification exam in 2015. It covers architecture, data relationships, workflow automation, custom modules, API integration, and security. It set a shared standard for SugarCRM development expertise and gave developers a credential for the platform.",
+      "shortDescription": "Helped write the SugarCRM Developer Certification exam.",
       "tech": [
         "PHP",
         "JavaScript",
@@ -1389,7 +1389,7 @@
       "id": "dashboard-manager",
       "name": "Dashboard Manager",
       "status": "deprecated",
-      "description": "Developed a SugarCRM 6.x module loadable plugin that allows system administrators to set up and manage dashboard templates. This module provides administrators with the ability to create standardized dashboard configurations and push them to users, ensuring consistent dashboard layouts across teams and improving onboarding efficiency. The Dashboard Manager module simplifies the process of dashboard deployment and maintenance, allowing administrators to define template dashboards with specific dashlet configurations and apply them to individual users or groups. The module was published on SugarForge and has been used by the SugarCRM community to streamline dashboard management in enterprise deployments.",
+      "description": "A loadable SugarCRM 6.x module that lets administrators define dashboard templates, with specific dashlets, and push them to users or groups so a team shares one layout and a new person gets a dashboard on day one. Published on SugarForge. SugarCRM teams, including enterprise deployments, used it to manage dashboards.",
       "shortDescription": "SugarCRM 6.x module for managing and pushing user dashboards, allowing administrators to create and deploy dashboard templates.",
       "tech": [
         "PHP",
@@ -1413,8 +1413,8 @@
       "id": "sugarcrm-developer-guide",
       "name": "SugarCRM Developer Guide",
       "status": "completed",
-      "description": "Wrote and maintained the comprehensive SugarCRM Developer Guide from 2011 to 2019, serving as the primary technical documentation resource for SugarCRM developers worldwide. This extensive documentation covered all aspects of SugarCRM development, including platform architecture, module development, API usage, customization techniques, best practices, and advanced development topics. The Developer Guide provided developers with the knowledge and examples needed to build custom solutions, integrate third-party systems, and extend SugarCRM functionality. As the primary maintainer, I was responsible for keeping the documentation current with each platform release, ensuring accuracy, and expanding coverage to include new features and capabilities. This documentation became an essential resource for the SugarCRM developer community and continues to be referenced by developers building solutions on the platform.",
-      "shortDescription": "Wrote and maintained the SugarCRM Developer Guide, serving as the primary technical documentation resource for developers.",
+      "description": "I wrote and maintained the SugarCRM Developer Guide from 2011 to 2019. It was the main technical documentation for SugarCRM developers, covering architecture, module development, the API, customizations, best practices, and later features as the platform changed. I updated it with each release. Developers still use it.",
+      "shortDescription": "Wrote and maintained the SugarCRM Developer Guide, the main technical documentation for developers.",
       "tech": [
         "PHP",
         "JavaScript",
@@ -1439,8 +1439,8 @@
       "id": "blog-lead-capture-forms",
       "name": "Integrating Lead Capture Forms with SugarCRM",
       "status": "completed",
-      "description": "Published a comprehensive technical guide on integrating lead capture forms with SugarAI, covering multiple integration options to accommodate various business needs. The blog post details four different approaches: the unauthenticated REST endpoint POST /rest/v10/Leads/register, the WebToLeadCapture entry point, authenticated REST API endpoints, and custom endpoint solutions. The article provides developers with practical examples and best practices for implementing lead capture functionality, helping businesses streamline their lead generation process and improve data quality. The guide includes downloadable Postman collections to help developers get started quickly with their implementations.",
-      "shortDescription": "Comprehensive technical guide on integrating lead capture forms with SugarAI.",
+      "description": "A guide to connecting lead capture forms to SugarAI, with four options: the unauthenticated REST endpoint POST /rest/v10/Leads/register, the WebToLeadCapture entry point, authenticated REST API endpoints, and a custom endpoint. It includes examples and downloadable Postman collections, so the form can create the lead and the incoming data stays reliable.",
+      "shortDescription": "A guide to four ways to send lead capture forms into SugarAI.",
       "tech": [
         "PHP",
         "JavaScript",
@@ -1465,7 +1465,7 @@
       "id": "blog-upsert-api",
       "name": "The SugarCRM Upsert API as Explained by Upsert",
       "status": "completed",
-      "description": "Authored an in-depth technical blog post explaining the SugarAI upsert API endpoints introduced in SugarAI 10.2.0. The article provides a comprehensive guide to understanding and implementing upsert functionality, which combines update and insert operations into a single API call. The blog covers how to populate sync keys, fetch records by sync field, perform upsert operations, and delete records using the new integrate endpoints. The guide helps developers reduce API requests, simplify integration code, improve performance, and prevent duplicate record creation. The article includes practical examples, request/response formats, and downloadable Postman environment and collection files to help developers quickly implement upsert functionality in their integrations. This article was also published on SugarClub at [SugarClub Dev Blog](https://sugarclub.sugarcrm.com/dev-club/b/dev-blog/posts/upsert-explained-by-upsert).",
+      "description": "A post on the SugarAI upsert API added in 10.2.0. One call updates a record or inserts it. The post covers sync keys, fetching by the sync field, the upsert itself, and delete, using the integrate endpoints. Fewer requests, simpler integration code, better performance, and fewer duplicate records. It includes request and response examples and a Postman environment and collection. Also published on SugarClub at [SugarClub Dev Blog](https://sugarclub.sugarcrm.com/dev-club/b/dev-blog/posts/upsert-explained-by-upsert).",
       "shortDescription": "In-depth guide to the SugarAI upsert API endpoints.",
       "tech": [
         "PHP",
@@ -1495,8 +1495,8 @@
       "id": "blog-custom-record-views",
       "name": "How to Build Custom Record Views in Sugar",
       "status": "completed",
-      "description": "Created a detailed technical tutorial on building custom record views and routes in SugarAI, published as a Halloween-themed \"coder treat\" for developers. The comprehensive guide walks through creating custom views for record creation, viewing, and editing, along with layouts and routes to create clean, custom URLs. The article provides step-by-step instructions for creating limited field views that work separately from stock record views, including code examples for view files, metadata definitions, layout configurations, and routing setup. The tutorial helps developers create custom data entry interfaces for teams that need simplified views without the complexity of full record layouts, and includes downloadable code examples for Sugar 9.0.0 Professional.",
-      "shortDescription": "Detailed tutorial on building custom record views, layouts, and routes in SugarAI to create simplified data entry interfaces.",
+      "description": "A Halloween-themed \"coder treat\" on building custom record views and routes in SugarAI. It walks through create, view, and edit views, plus layouts and routes for short custom URLs, including a field-limited view that stays separate from the stock record view. Samples cover view files, metadata, layouts, and routing, for teams that need a short data-entry screen instead of the full record layout. You can download the examples for Sugar 9.0.0 Professional.",
+      "shortDescription": "How to build custom record views, layouts, and routes in SugarAI for a shorter data-entry screen.",
       "tech": [
         "PHP",
         "JavaScript",

@@ -49,7 +49,7 @@ const isWriting =
 
 /** Human-readable project kind for employers and buyers. */
 function projectKind() {
-  if (isWriting) return 'Writing / thought leadership';
+  if (isWriting) return 'Writing';
   if (isUpsertPlugin) return 'Commercial SugarAI plugin';
   if (isOpenSource) return 'Open-source SugarAI add-on';
   if (project.company === 'SugarCRM') return 'Product & platform work';
@@ -192,7 +192,7 @@ const jsonLd = [
         {
           (project.tech || []).length > 0 && (
             <section class="logs-detail-section">
-              <h2>{isUpsertPlugin ? 'Built with' : 'Skills demonstrated'}</h2>
+              <h2>{isUpsertPlugin ? 'Built with' : 'Used'}</h2>
               <div class="project-tech">
                 {project.tech.map((tech) => (
                   <span class="tech-tag">{tech}</span>
