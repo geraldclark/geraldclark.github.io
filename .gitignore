@@ -9,6 +9,7 @@ dist/
 
 # OS / editor
 .DS_Store
+.cursor/
 Thumbs.db
 .vscode/
 .idea/
