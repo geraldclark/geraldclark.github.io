@@ -84,20 +84,20 @@ const yearPhrase = (() => {
   return String(year);
 })();
 
-const facts = [
-  { label: 'Type', value: kind },
-  project.company ? { label: 'Organization', value: project.company } : null,
-  yearPhrase ? { label: 'When', value: yearPhrase } : null,
-  status ? { label: 'Status', value: formatProjectStatus(status) } : null,
-].filter(Boolean);
+const metaParts = [kind, project.company, yearPhrase].filter(Boolean);
 
-const primaryLinks = (project.urls || []).map((link, index) => ({
-  ...link,
-  displayLabel: linkLabel(link),
-  isPrimary:
-    index === 0 ||
-    /upsertconsulting\.com\/plugins|github\.com/i.test(link.url || ''),
-}));
+function linkRank(link) {
+  const url = link.url || '';
+  if (/upsertconsulting\.com\/plugins/i.test(url)) return 0;
+  if (/upsertconsulting\.com\/blog|\/blog\//i.test(url)) return 1;
+  if (/github\.com/i.test(url)) return 2;
+  return 3;
+}
+
+const outboundLinks = [...(project.urls || [])]
+  .map((link, index) => ({ ...link, index, displayLabel: linkLabel(link) }))
+  .sort((a, b) => linkRank(a) - linkRank(b) || a.index - b.index);
+const [mainLink, ...moreLinks] = outboundLinks;
 
 const jsonLd = [
   projectSchema(project, pageUrl),
@@ -135,24 +135,14 @@ const jsonLd = [
             </div>
             <span class={`logs-detail-status ${status}`}>{formatProjectStatus(status)}</span>
           </div>
+          {
+            metaParts.length > 0 && (
+              <ul class="project-meta">
+                {metaParts.map((part) => <li>{part}</li>)}
+              </ul>
+            )
+          }
         </header>
-
-        {
-          primaryLinks.length > 0 && (
-            <div class="project-actions">
-              {primaryLinks.map((link) => (
-                <a
-                  class:list={['project-action', { primary: link.isPrimary }]}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {link.displayLabel}
-                </a>
-              ))}
-            </div>
-          )
-        }
 
         {
           image && (
@@ -170,35 +160,42 @@ const jsonLd = [
           )
         }
 
-        <section class="logs-detail-section">
-          <h2>{isUpsertPlugin ? 'What it does' : 'Overview'}</h2>
-          <p class="project-description-full">{project.description || summary}</p>
-        </section>
+        <p class="project-description-full">{project.description || summary}</p>
 
-        <section class="logs-detail-section">
-          <h2>At a glance</h2>
-          <dl class="project-facts">
-            {
-              facts.map((fact) => (
-                <>
-                  <dt>{fact.label}</dt>
-                  <dd class={fact.label === 'Status' ? 'fact-status' : undefined}>{fact.value}</dd>
-                </>
-              ))
-            }
-          </dl>
-        </section>
+        {
+          mainLink && (
+            <div class="project-actions">
+              <a
+                class="project-action primary"
+                href={mainLink.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {mainLink.displayLabel}
+              </a>
+              {
+                moreLinks.map((link) => (
+                  <a
+                    class="project-action-text"
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {link.displayLabel}
+                  </a>
+                ))
+              }
+            </div>
+          )
+        }
 
         {
           (project.tech || []).length > 0 && (
-            <section class="logs-detail-section">
-              <h2>{isUpsertPlugin ? 'Built with' : 'Used'}</h2>
-              <div class="project-tech">
-                {project.tech.map((tech) => (
-                  <span class="tech-tag">{tech}</span>
-                ))}
-              </div>
-            </section>
+            <div class="project-tech project-tech-row">
+              {project.tech.map((tech) => (
+                <span class="tech-tag">{tech}</span>
+              ))}
+            </div>
           )
         }
       </ProjectBrowser>
@@ -239,11 +236,30 @@ const jsonLd = [
     margin: 0;
   }
 
+  .project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0;
+    margin: 0.55rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .project-meta li:not(:last-child)::after {
+    content: "·";
+    margin: 0 0.45rem;
+    color: var(--text-muted);
+  }
+
   .project-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin: 1.25rem 0 0.75rem;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin: 1.25rem 0 0;
   }
 
   .project-action {
@@ -280,6 +296,23 @@ const jsonLd = [
     box-shadow: none;
   }
 
+  .project-action-text {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--accent-orange);
+    font-weight: 600;
+    text-underline-offset: 0.15em;
+  }
+
+  .project-action-text:hover {
+    color: var(--accent-orange-dark);
+  }
+
+  .project-tech-row {
+    margin-top: 1.25rem;
+  }
+
   .mobile-projects-back {
     display: none;
   }
@@ -305,17 +338,8 @@ const jsonLd = [
       display: none;
     }
 
-    .project-actions {
-      position: sticky;
-      top: 0;
-      z-index: 1;
-      padding: 0.5rem 0;
-      margin-top: 0.5rem;
-      background: var(--bg-primary);
-    }
-
     .project-action {
-      flex: 1 1 100%;
+      flex: 1 1 auto;
     }
 
     .logs-detail-title-main {
@@ -342,29 +366,11 @@ const jsonLd = [
   }
 
   .project-description-full {
-    max-width: 65ch;
+    max-width: none;
     font-size: 1.05rem;
     line-height: 1.7;
     color: var(--text-secondary);
-    margin: 0;
-  }
-
-  .project-facts {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.45rem 1.25rem;
-    margin: 0;
-  }
-
-  .project-facts dt {
-    color: var(--text-muted);
-    font-family: inherit;
-    font-size: 0.85rem;
-  }
-
-  .project-facts dd {
-    margin: 0;
-    color: var(--text-primary);
+    margin: 1.25rem 0 0;
   }
 
 </style>

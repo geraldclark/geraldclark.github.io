@@ -3535,11 +3535,38 @@ body {
 
 .logs-detail-status.online,
 .logs-detail-status.completed,
+.logs-detail-status.building,
 .logs-detail-status.deprecated,
 .logs-detail-status.offline {
     background: transparent;
     border: none;
     padding: 0;
+}
+
+.logs-detail-status.online {
+    color: var(--accent-green);
+}
+
+.logs-detail-status.building {
+    color: var(--accent-orange);
+}
+
+.logs-detail-status.completed {
+    color: #94a3b8;
+}
+
+.logs-detail-status.deprecated,
+.logs-detail-status.offline {
+    color: #f87171;
+}
+
+[data-theme="light"] .logs-detail-status.completed {
+    color: #475569;
+}
+
+[data-theme="light"] .logs-detail-status.deprecated,
+[data-theme="light"] .logs-detail-status.offline {
+    color: #b91c1c;
 }
 
 
@@ -3988,10 +4015,10 @@ html:has(.project-shell) body {
 }
 
 .logs-detail-featured-image {
-  margin: 16px 0 8px;
+  margin: 1.25rem 0 0;
   border-radius: 8px;
   overflow: hidden;
-  width: fit-content;
+  width: 100%;
   max-width: 100%;
   border: 1px solid var(--border-color);
   background: var(--card-bg);
@@ -4015,18 +4042,19 @@ html:has(.project-shell) body {
 
 .logs-detail-featured-image img {
   display: block;
-  width: auto;
+  width: 100%;
   max-width: 100%;
   height: auto;
-  max-height: 360px;
+  max-height: 420px;
   object-fit: contain;
   object-position: center;
 }
 
 .logs-detail-featured-image.is-logo {
+  width: fit-content;
   max-width: 220px;
   padding: 16px;
-  margin: 16px 0 8px;
+  margin: 1.25rem 0 0;
 }
 
 .logs-detail-featured-image.is-logo .project-image-lightbox-trigger {
