@@ -1101,7 +1101,7 @@ body {
 
 .section-intro {
     width: 100%;
-    max-width: none;
+    max-width: 100%;
     margin: -12px 0 1.25rem;
     color: var(--text-secondary);
     font-family: inherit;
@@ -1110,20 +1110,76 @@ body {
     white-space: nowrap;
 }
 
+@media (max-width: 900px) {
+    .section-intro {
+        white-space: normal;
+    }
+}
+
 .hero-terminal-hint {
     margin: 0.75rem 0 0;
     color: var(--text-secondary);
     font-size: 0.95rem;
 }
 
-.skill-more {
-    margin-top: 0.75rem;
+.dashboard .skill-more {
+    margin-top: 0.15rem;
 }
 
-.skill-more summary {
+.dashboard .skill-more summary {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    list-style: none;
     cursor: pointer;
-    color: var(--accent-orange);
-    font-weight: 600;
+    padding: 0.4rem 0.55rem;
+    border-radius: 6px;
+    font-family: var(--font-code);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.dashboard .skill-more summary::-webkit-details-marker {
+    display: none;
+}
+
+.dashboard .skill-more summary::marker {
+    content: '';
+}
+
+.dashboard .skill-more summary::before {
+    content: '';
+    width: 0.4em;
+    height: 0.4em;
+    margin-inline: 0.12em;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-0.05em) rotate(-45deg);
+    flex-shrink: 0;
+}
+
+.dashboard .skill-more[open] summary::before {
+    transform: translateY(-0.15em) rotate(45deg);
+}
+
+.dashboard .skill-more summary:hover {
+    background: color-mix(in srgb, var(--accent-orange) 9%, transparent);
+    color: var(--text-primary);
+}
+
+.dashboard .skill-more summary:focus-visible {
+    outline: 2px solid var(--accent-orange);
+    outline-offset: 2px;
+}
+
+.dashboard .skill-more[open] .skill-more-when-closed,
+.dashboard .skill-more:not([open]) .skill-more-when-open {
+    display: none;
+}
+
+.dashboard .skill-more .skill-list {
+    margin-top: 0.15rem;
 }
 
 .status-home {

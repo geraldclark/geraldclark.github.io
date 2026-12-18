@@ -193,7 +193,10 @@ const jsonLd = [personSchema(), websiteSchema(), projectListSchema(projects)];
                 {
                   (skill.items || []).length > 4 && (
                     <details class="skill-more">
-                      <summary>More {skill.category}</summary>
+                      <summary>
+                        <span class="skill-more-when-closed">{(skill.items || []).length - 4} more</span>
+                        <span class="skill-more-when-open">Show less</span>
+                      </summary>
                       <ul class="skill-list skill-list--yaml">
                         {(skill.items || []).slice(4).map((item) => (
                           <li class="skill-item">
