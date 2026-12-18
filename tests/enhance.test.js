@@ -451,28 +451,33 @@ describe('initCloseTab', () => {
         </a>
       </nav>
       <section id="about"></section>
-      <div class="modal-overlay" id="close-tab-modal">
-        <p id="close-tab-message"></p>
-        <button id="close-tab-cancel-btn" type="button">Cancel</button>
-        <button id="close-tab-confirm-btn" type="button">Close</button>
-      </div>
+      <dialog id="close-tab-modal">
+        <form method="dialog">
+          <p id="close-tab-message"></p>
+          <button id="close-tab-cancel-btn" type="submit" value="cancel">Keep it</button>
+          <button id="close-tab-confirm-btn" type="submit" value="close">Close</button>
+        </form>
+      </dialog>
     `;
     initCloseTab();
   });
 
-  it('opens the modal when close is clicked without navigating', () => {
+  it('opens the dialog when close is clicked without navigating', () => {
     const link = document.querySelector('.nav-link');
     const closeBtn = document.querySelector('.nav-close-btn');
     const modal = document.getElementById('close-tab-modal');
     const clickEvent = new MouseEvent('click', { bubbles: true, cancelable: true });
     closeBtn.dispatchEvent(clickEvent);
-    expect(modal.classList.contains('active')).toBe(true);
+    expect(modal.open).toBe(true);
+    expect(clickEvent.defaultPrevented).toBe(true);
     expect(link.getAttribute('href')).toBe('/#about');
+    expect(document.getElementById('close-tab-message').textContent).toContain('About.js');
   });
 
-  it('hides the section after confirm', () => {
+  it('hides the section after confirm', async () => {
     document.querySelector('.nav-close-btn').click();
     document.getElementById('close-tab-confirm-btn').click();
+    await Promise.resolve();
     expect(document.getElementById('about').style.display).toBe('none');
     expect(document.querySelector('.nav-link').style.display).toBe('none');
   });

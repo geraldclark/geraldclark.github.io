@@ -280,7 +280,10 @@ body {
     flex-shrink: 0;
 }
 
-.nav-link:hover .nav-close-btn {
+.nav-link:hover .nav-close-btn,
+.nav-link.active .nav-close-btn,
+.nav-link:focus-within .nav-close-btn,
+.nav-close-btn:focus-visible {
     opacity: 1;
 }
 
@@ -2662,17 +2665,39 @@ body {
     color: var(--text-primary);
 }
 
-.modal-btn-delete {
-    background: #dc2626;
-    color: white;
-    border-color: #dc2626;
+.modal-btn-primary {
+    background: var(--accent-fill);
+    color: #fff;
+    border-color: var(--accent-fill);
 }
 
-.modal-btn-delete:hover {
-    background: #b91c1c;
-    border-color: #b91c1c;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+.modal-btn-primary:hover {
+    background: var(--accent-fill-hover);
+    border-color: var(--accent-fill-hover);
+    color: #fff;
+}
+
+.close-tab-dialog {
+    margin: auto;
+    height: fit-content;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: inherit;
+    width: min(500px, calc(100% - 32px));
+    max-width: 500px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.close-tab-dialog:modal {
+    overscroll-behavior: contain;
+}
+
+.close-tab-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+    overscroll-behavior: contain;
 }
 
 /* Responsive Design */

@@ -389,9 +389,10 @@ export function pageHasHomeSections(doc = document) {
 
 /** Close tab-confirm and image lightbox so status-bar tabs can leave the page cleanly. */
 export function dismissStatusBarOverlays(doc = document) {
-  const closeTabCancel = doc.getElementById('close-tab-cancel-btn');
-  if (closeTabCancel && doc.getElementById('close-tab-modal')?.classList.contains('active')) {
-    closeTabCancel.click();
+  const closeTabModal = doc.getElementById('close-tab-modal');
+  if (closeTabModal instanceof HTMLDialogElement && closeTabModal.open) {
+    closeTabModal.returnValue = '';
+    closeCloseDialog(closeTabModal, '');
   }
 
   const lightbox = doc.getElementById('project-image-lightbox');
@@ -841,33 +842,71 @@ function initNavDragAndDrop(doc) {
   });
 }
 
+/**
+ * jsdom and very old browsers expose <dialog> without showModal/close.
+ * @param {HTMLDialogElement} dialog
+ */
+function showCloseDialog(dialog) {
+  if (typeof dialog.showModal === 'function') {
+    dialog.showModal();
+    return;
+  }
+  dialog.setAttribute('open', '');
+}
+
+/**
+ * @param {HTMLDialogElement} dialog
+ * @param {string} [value]
+ */
+function closeCloseDialog(dialog, value = '') {
+  if (typeof dialog.close === 'function') {
+    dialog.close(value);
+    return;
+  }
+  dialog.returnValue = value;
+  dialog.removeAttribute('open');
+  dialog.dispatchEvent(new Event('close'));
+}
+
+/**
+ * Safari does not support dialog closedby yet. Esc still closes a modal.
+ * This adds click-outside for those browsers.
+ * @param {HTMLDialogElement} dialog
+ */
+function enableDialogLightDismiss(dialog) {
+  if ('closedBy' in HTMLDialogElement.prototype) return;
+
+  const outside = (event) => {
+    const rect = dialog.getBoundingClientRect();
+    return (
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom
+    );
+  };
+
+  let pressedOutside = false;
+  dialog.addEventListener('pointerdown', (event) => {
+    pressedOutside = outside(event);
+  });
+  dialog.addEventListener('pointerup', (event) => {
+    if (pressedOutside && outside(event)) dialog.close();
+    pressedOutside = false;
+  });
+}
+
 /** @param {Document} doc */
 export function initCloseTab(doc = document) {
   const closeTabModal = doc.getElementById('close-tab-modal');
-  if (!closeTabModal) return;
+  if (!(closeTabModal instanceof HTMLDialogElement)) return;
 
-  const closeTabCloseBtn = doc.getElementById('close-tab-modal-close-btn');
-  const closeTabCancelBtn = doc.getElementById('close-tab-cancel-btn');
-  const closeTabConfirmBtn = doc.getElementById('close-tab-confirm-btn');
   const closeTabMessage = doc.getElementById('close-tab-message');
+  const form = closeTabModal.querySelector('form');
 
   /** @type {string | null} */
   let tabToClose = null;
-
-  const closeModal = () => {
-    closeTabModal.classList.remove('active');
-    doc.body.style.overflow = '';
-    tabToClose = null;
-  };
-
-  const openModal = (sectionId, tabName) => {
-    tabToClose = sectionId;
-    if (closeTabMessage) {
-      closeTabMessage.textContent = `Are you sure that you want to close "${tabName}"? You cannot undo this action.`;
-    }
-    closeTabModal.classList.add('active');
-    doc.body.style.overflow = 'hidden';
-  };
+  let shouldClose = false;
 
   const hideSection = (sectionId) => {
     const navLink = doc.querySelector(`.nav-link[data-section="${sectionId}"]`);
@@ -888,44 +927,66 @@ export function initCloseTab(doc = document) {
     if (section instanceof HTMLElement) section.style.display = 'none';
   };
 
-  const confirmClose = () => {
-    if (!tabToClose) return;
+  enableDialogLightDismiss(closeTabModal);
 
+  closeTabModal.querySelector('#close-tab-confirm-btn')?.addEventListener('click', () => {
+    shouldClose = true;
+  });
+
+  form?.addEventListener('submit', (event) => {
+    const submitter = event.submitter;
+    if (submitter instanceof HTMLElement && submitter.getAttribute('value') === 'close') {
+      shouldClose = true;
+    }
+    const nativeDialog = typeof closeTabModal.showModal === 'function' && typeof closeTabModal.close === 'function';
+    if (!nativeDialog) {
+      event.preventDefault();
+      closeCloseDialog(closeTabModal, shouldClose ? 'close' : '');
+      return;
+    }
+    queueMicrotask(() => {
+      if (closeTabModal.open) closeCloseDialog(closeTabModal, shouldClose ? 'close' : '');
+    });
+  });
+
+  closeTabModal.addEventListener('close', () => {
+    const value = closeTabModal.returnValue;
+    closeTabModal.returnValue = '';
+    const closing = shouldClose || value === 'close';
+    shouldClose = false;
     const sectionId = tabToClose;
+    tabToClose = null;
+    if (!closing || !sectionId) return;
+
     const navLink = doc.querySelector(`.nav-link[data-section="${sectionId}"]`);
     const wasActive = navLink?.classList.contains('active');
 
     hideSection(sectionId);
     syncMobileMenuNav(doc);
-    closeModal();
 
     if (wasActive) {
       const visibleTabs = Array.from(doc.querySelectorAll('.nav-link')).filter(
-        (link) => link.style.display !== 'none'
+        (link) => link instanceof HTMLElement && link.style.display !== 'none'
       );
-      if (visibleTabs.length > 0) {
-        const firstTab = visibleTabs[0];
-        const targetSection = firstTab.getAttribute('data-section');
-        if (targetSection) scrollToNavSection(targetSection, doc);
-      }
+      const firstTab = visibleTabs[0];
+      const targetSection = firstTab?.getAttribute('data-section');
+      if (targetSection) scrollToNavSection(targetSection, doc);
     }
-  };
-
-  closeTabCloseBtn?.addEventListener('click', closeModal);
-  closeTabCancelBtn?.addEventListener('click', closeModal);
-  closeTabConfirmBtn?.addEventListener('click', confirmClose);
-  closeTabModal.addEventListener('click', (e) => {
-    if (e.target === closeTabModal) closeModal();
   });
 
   doc.querySelectorAll('.nav-close-btn').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      e.preventDefault();
+    btn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      event.preventDefault();
       const sectionId = btn.getAttribute('data-section') || '';
       const navLink = btn.closest('.nav-link');
-      const tabName = navLink?.querySelector('.nav-path')?.textContent || sectionId;
-      openModal(sectionId, tabName);
+      const tabName = navLink?.querySelector('.nav-path')?.textContent?.trim() || sectionId;
+      tabToClose = sectionId;
+      if (closeTabMessage) {
+        closeTabMessage.textContent = `Close "${tabName}"? Don't worry, a page refresh brings it back.`;
+      }
+      closeTabModal.returnValue = '';
+      if (!closeTabModal.open) showCloseDialog(closeTabModal);
     });
   });
 }
@@ -1017,6 +1078,7 @@ export function bootEnhance() {
   initStatusTooltips();
   initCodeFolds();
   initNavTabs();
+  initCloseTab();
   initHeroTerminal(document, window, {
     scrollToSection: (sectionId) => {
       setActiveNavSection(sectionId, document);
