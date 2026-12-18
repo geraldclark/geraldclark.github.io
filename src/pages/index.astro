@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import StatusBar from '../components/StatusBar.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import CloseTabModal from '../components/CloseTabModal.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import AboutCodeBlock from '../components/AboutCodeBlock.astro';
 import HeroTerminal from '../components/HeroTerminal.astro';
@@ -20,7 +19,7 @@ import {
 
 const portfolio = getPortfolio();
 const projects = getProjects();
-const hiddenDesktopCount = Math.max(0, projects.length - HOME_PROJECTS_DESKTOP_INITIAL);
+const extraCount = Math.max(0, projects.length - HOME_PROJECTS_DESKTOP_INITIAL);
 const about = portfolio.about;
 const skills = portfolio.skills || [];
 const contact = portfolio.contact || [];
@@ -48,7 +47,7 @@ const jsonLd = [personSchema(), websiteSchema(), projectListSchema(projects)];
   jsonLd={jsonLd}
 >
   <div class="dashboard-container">
-    <StatusBar active="home" tabControls />
+    <StatusBar active="home" />
 
     <main class="dashboard">
       <section class="hero-section" id="top">
@@ -61,8 +60,55 @@ const jsonLd = [personSchema(), websiteSchema(), projectListSchema(projects)];
         />
       </section>
 
+      <section id="about" class="content-section">
+        <div class="section-header">
+          <h2 class="section-title">About.js</h2>
+          <div class="section-line"></div>
+        </div>
+        <p class="section-intro">
+          CTO and co-founder at Upsert, building SugarAI plugins from Pittsburgh since {about.crm_since}.
+        </p>
+        <AboutCodeBlock about={about} />
+      </section>
+
+      <section id="projects" class="content-section">
+        <div class="section-header">
+          <h2 class="section-title">Projects.log</h2>
+          <div class="section-line"></div>
+        </div>
+        <p class="section-intro">
+          SugarAI plugins, client sites, open-source add-ons, and writing.{' '}
+          <a href="/projects/">All {projects.length} projects</a>
+        </p>
+        <div class="projects-grid home-projects-grid" data-home-projects-grid>
+          {
+            projects.map((project, index) => (
+              <div class:list={[index >= HOME_PROJECTS_DESKTOP_INITIAL && 'home-project-extra']}>
+                <ProjectCard project={project} />
+              </div>
+            ))
+          }
+        </div>
+        {
+          extraCount > 0 && (
+            <div class="home-projects-actions">
+              <button
+                type="button"
+                class="home-projects-view-more"
+                data-home-projects-expand
+                data-label-more={`View more (${extraCount})`}
+                data-label-less="Show less"
+                aria-expanded="false"
+              >
+                View more ({extraCount})
+              </button>
+            </div>
+          )
+        }
+      </section>
+
       <section class="stats-grid" aria-label="Portfolio stats">
-        <div class="stat-card surface-card-interactive">
+        <div class="stat-card stat-card--figure">
           <div class="stat-card-heading">
             <span class="accent-icon-badge accent-icon-badge--sm" aria-hidden="true">
               <i class="fas fa-folder-open"></i>
@@ -72,7 +118,7 @@ const jsonLd = [personSchema(), websiteSchema(), projectListSchema(projects)];
           <div class="stat-value">{projects.length}</div>
           <div class="stat-footer">Plugins, platforms and writing</div>
         </div>
-        <div class="stat-card surface-card-interactive">
+        <div class="stat-card stat-card--figure">
           <div class="stat-card-heading">
             <span class="accent-icon-badge accent-icon-badge--sm accent-icon-badge--green" aria-hidden="true">
               <i class="fas fa-signal"></i>
@@ -82,7 +128,7 @@ const jsonLd = [personSchema(), websiteSchema(), projectListSchema(projects)];
           <div class="stat-value">{onlineCount}</div>
           <div class="stat-footer">Projects maintained</div>
         </div>
-        <div class="stat-card surface-card-interactive">
+        <div class="stat-card stat-card--figure">
           <div class="stat-card-heading">
             <span class="accent-icon-badge accent-icon-badge--sm" aria-hidden="true">
               <i class="fas fa-hourglass-half"></i>
@@ -104,7 +150,7 @@ const jsonLd = [personSchema(), websiteSchema(), projectListSchema(projects)];
             )
           }
         </div>
-        <div class="stat-card surface-card-interactive">
+        <div class="stat-card stat-card--figure">
           <div class="stat-card-heading">
             <span class="accent-icon-badge accent-icon-badge--sm" aria-hidden="true">
               <i class="fas fa-location-dot"></i>
@@ -116,40 +162,6 @@ const jsonLd = [personSchema(), websiteSchema(), projectListSchema(projects)];
         </div>
       </section>
 
-      <section id="about" class="content-section">
-        <div class="section-header">
-          <h2 class="section-title">About.js</h2>
-          <div class="section-line"></div>
-        </div>
-        <p class="section-intro">CTO and co-founder at Upsert, building SugarAI plugins from Pittsburgh since 2008.</p>
-        <div class="content-card content-card--accent">
-          <AboutCodeBlock about={about} />
-        </div>
-      </section>
-
-      <section id="projects" class="content-section">
-        <div class="section-header">
-          <h2 class="section-title">Projects.log</h2>
-          <div class="section-line"></div>
-        </div>
-        <p class="section-intro">
-          SugarAI plugins, client sites, open-source add-ons, and writing.{' '}
-          <a href="/projects/">All {projects.length} projects</a>
-        </p>
-        <div class="projects-grid home-projects-grid" data-home-projects-grid>
-          {projects.map((project) => <ProjectCard project={project} />)}
-        </div>
-        {
-          hiddenDesktopCount > 0 && (
-            <div class="home-projects-actions">
-              <button type="button" class="home-projects-view-more" data-home-projects-expand>
-                View more ({hiddenDesktopCount})
-              </button>
-            </div>
-          )
-        }
-      </section>
-
       <section id="skills" class="content-section">
         <div class="section-header">
           <h2 class="section-title">Skills.yml</h2>
@@ -159,7 +171,7 @@ const jsonLd = [personSchema(), websiteSchema(), projectListSchema(projects)];
         <div class="skills-container">
           {
             skills.map((skill) => (
-              <article class="skill-category surface-card-interactive">
+              <article class="skill-category">
                 <h3 class="skill-category-title">
                   {
                     skill.icon && (
@@ -171,13 +183,28 @@ const jsonLd = [personSchema(), websiteSchema(), projectListSchema(projects)];
                   {skill.category}
                 </h3>
                 <ul class="skill-list skill-list--yaml">
-                  {(skill.items || []).map((item) => (
+                  {(skill.items || []).slice(0, 4).map((item) => (
                     <li class="skill-item">
                       <span class="skill-item-marker" aria-hidden="true">-</span>
                       <span class="skill-item-name">{item.name}</span>
                     </li>
                   ))}
                 </ul>
+                {
+                  (skill.items || []).length > 4 && (
+                    <details class="skill-more">
+                      <summary>More {skill.category}</summary>
+                      <ul class="skill-list skill-list--yaml">
+                        {(skill.items || []).slice(4).map((item) => (
+                          <li class="skill-item">
+                            <span class="skill-item-marker" aria-hidden="true">-</span>
+                            <span class="skill-item-name">{item.name}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )
+                }
               </article>
             ))
           }
@@ -189,45 +216,46 @@ const jsonLd = [personSchema(), websiteSchema(), projectListSchema(projects)];
           <h2 class="section-title">Distinctions.crt</h2>
           <div class="section-line"></div>
         </div>
-        <p class="section-intro">SugarCRM and SalesLogix certifications, Sugar Support MVP, and Eagle Scout.</p>
-        <div class="content-card content-card--accent">
-          <div class="distinctions-container">
-            {
-              distinctions.map((item) => (
-                <article class="distinction-card surface-card-interactive">
-                  {
-                    item.icon && (
-                      <span class="accent-icon-badge">
-                        <i class={item.icon} aria-hidden="true"></i>
-                      </span>
-                    )
-                  }
-                  <div class="distinction-card-body">
-                    <h3 class="distinction-card-title">{item.name}</h3>
-                    <p class="distinction-card-meta">
-                      <span class="distinction-card-issuer">{item.issuer}</span>
-                      {item.year && <span class="accent-meta-pill">{item.year}</span>}
-                    </p>
-                  </div>
-                </article>
-              ))
-            }
-          </div>
+        <p class="section-intro">
+          Certifications from SugarCRM and SalesLogix, plus Sugar Support MVP and Eagle Scout.
+        </p>
+        <div class="distinctions-container">
+          {
+            distinctions.map((item) => (
+              <article class="distinction-card">
+                {
+                  item.icon && (
+                    <span class="accent-icon-badge">
+                      <i class={item.icon} aria-hidden="true"></i>
+                    </span>
+                  )
+                }
+                <div class="distinction-card-body">
+                  <h3 class="distinction-card-title">
+                    {item.name}
+                    {item.year && <span class="accent-meta-pill">{item.year}</span>}
+                  </h3>
+                  <p class="distinction-card-meta">
+                    <span class="distinction-card-issuer">{item.issuer}</span>
+                  </p>
+                </div>
+              </article>
+            ))
+          }
         </div>
       </section>
 
       <section id="contact" class="content-section">
         <div class="section-header">
-          <h2 class="section-title"># Contact.md</h2>
+          <h2 class="section-title">Contact.md</h2>
           <div class="section-line"></div>
         </div>
         <p class="section-intro">GitHub and LinkedIn.</p>
-        <div class="content-card content-card--accent">
-          <div class="contact-grid contact-grid-static">
+        <div class="contact-grid contact-grid-static">
             {
               contact.map((item) => (
                 <a
-                  class="contact-item surface-card-interactive"
+                  class="contact-item"
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -244,12 +272,10 @@ const jsonLd = [personSchema(), websiteSchema(), projectListSchema(projects)];
                 </a>
               ))
             }
-          </div>
         </div>
       </section>
     </main>
 
     <SiteFooter />
-    <CloseTabModal />
   </div>
 </Base>

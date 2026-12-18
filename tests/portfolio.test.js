@@ -10,6 +10,7 @@ import {
   projectPath,
   projectSummary,
   projectCardSummary,
+  projectCardLead,
   projectYear,
   formatProjectStatus,
 } from '../src/lib/portfolio.js';
@@ -83,6 +84,19 @@ describe('projectCardSummary', () => {
         shortDescription: 'Guide to custom record views.',
       })
     ).toBe('Guide to custom record views.');
+  });
+});
+
+describe('projectCardLead', () => {
+  it('keeps version numbers inside the first sentences', () => {
+    expect(
+      projectCardLead({
+        description:
+          'A post on the SugarAI upsert API added in 10.2.0. One call updates a record or inserts it. Fewer requests follow.',
+      })
+    ).toBe(
+      'A post on the SugarAI upsert API added in 10.2.0. One call updates a record or inserts it.'
+    );
   });
 });
 

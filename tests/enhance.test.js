@@ -12,6 +12,8 @@ import {
   initNavLinkClicks,
   initProjectImageLightbox,
   initProjectSearch,
+  equalizeProjectCards,
+  initStatusTooltips,
   initTheme,
   orderedDashboardSections,
   pageHasHomeSections,
@@ -492,6 +494,60 @@ describe('initHomeProjectsGrid', () => {
     button.click();
 
     expect(grid.hasAttribute('data-expanded')).toBe(true);
-    expect(button.hidden).toBe(true);
+    expect(button.hidden).toBe(false);
+    expect(button.textContent).toBe('Show less');
+
+    button.click();
+    expect(grid.hasAttribute('data-expanded')).toBe(false);
+    expect(button.textContent).toBe('View more');
+  });
+});
+
+describe('initStatusTooltips', () => {
+  it('shows the status tooltip as soon as the pointer enters', () => {
+    document.body.innerHTML = `
+      <span class="project-status online" data-tooltip="Online" aria-label="Status: Online"></span>
+    `;
+    initStatusTooltips();
+    const dot = document.querySelector('.project-status');
+    dot.dispatchEvent(new Event('pointerenter'));
+    const tip = document.getElementById('status-tooltip');
+    expect(tip.classList.contains('show')).toBe(true);
+    expect(tip.textContent).toBe('Online');
+    expect(dot.getAttribute('title')).toBeNull();
+  });
+});
+
+describe('equalizeProjectCards', () => {
+  it('sets every side-by-side card to the tallest height', () => {
+    document.body.innerHTML = `
+      <div class="projects-grid">
+        <article class="project-card" id="a"></article>
+        <article class="project-card" id="b"></article>
+      </div>
+    `;
+    const a = document.getElementById('a');
+    const b = document.getElementById('b');
+    a.getBoundingClientRect = () => ({ left: 0, height: 100, top: 0, right: 10, bottom: 100, width: 10, x: 0, y: 0, toJSON() {} });
+    b.getBoundingClientRect = () => ({ left: 20, height: 180, top: 0, right: 30, bottom: 180, width: 10, x: 20, y: 0, toJSON() {} });
+    equalizeProjectCards();
+    expect(a.style.minHeight).toBe('180px');
+    expect(b.style.minHeight).toBe('180px');
+  });
+
+  it('leaves a single column at content height', () => {
+    document.body.innerHTML = `
+      <div class="projects-grid">
+        <article class="project-card" id="a"></article>
+        <article class="project-card" id="b"></article>
+      </div>
+    `;
+    const a = document.getElementById('a');
+    const b = document.getElementById('b');
+    a.getBoundingClientRect = () => ({ left: 0, height: 100, top: 0, right: 10, bottom: 100, width: 10, x: 0, y: 0, toJSON() {} });
+    b.getBoundingClientRect = () => ({ left: 0, height: 180, top: 200, right: 10, bottom: 380, width: 10, x: 0, y: 200, toJSON() {} });
+    equalizeProjectCards();
+    expect(a.style.minHeight).toBe('');
+    expect(b.style.minHeight).toBe('');
   });
 });

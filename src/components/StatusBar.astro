@@ -1,11 +1,9 @@
 ---
 interface Props {
   active?: string;
-  /** Desktop tab close buttons and drag (homepage only). */
-  tabControls?: boolean;
 }
 
-const { active = 'home', tabControls = false } = Astro.props;
+const { active = 'home' } = Astro.props;
 
 const links = [
   { id: 'home', href: '/', label: 'Terminal', icon: 'fas fa-terminal' },
@@ -19,9 +17,8 @@ const links = [
 
 <header class="status-bar">
   <div class="status-left">
-    <span class="status-indicator active"></span>
-    <span class="status-text">System online</span>
-    <span class="status-time" id="current-time"></span>
+    <span class="status-indicator active" data-tooltip="System online" aria-label="System online"></span>
+    <time class="status-time" id="current-time"></time>
   </div>
   <nav class="status-nav-tabs" aria-label="Primary">
     {
@@ -33,18 +30,6 @@ const links = [
         >
           <i class={link.icon + ' nav-file-icon'} aria-hidden="true"></i>
           <span class="nav-path">{link.label}</span>
-          {
-            tabControls && (
-              <button
-                type="button"
-                class="nav-close-btn"
-                data-section={link.id}
-                aria-label="Close tab"
-              >
-                <i class="fas fa-times" aria-hidden="true"></i>
-              </button>
-            )
-          }
         </a>
       ))
     }

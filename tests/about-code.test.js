@@ -24,4 +24,20 @@ describe('about-code', () => {
     );
     expect(lines[lines.length - 1].html).toBe('};');
   });
+
+  it('prints an alias after the name when one is set', () => {
+    const lines = buildAboutCodeLines({
+      name: 'Gerald Clark',
+      alias: 'Jerry',
+      roles: ['CTO'],
+      location: 'Pittsburgh, PA',
+      skills: ['Design'],
+      passion: 'Getting the design right',
+    });
+    const alias = lines.find((line) => line.html.includes('alias'));
+    expect(alias?.html).toContain('"Jerry"');
+    expect(lines.findIndex((line) => line.html.includes('>name<'))).toBeLessThan(
+      lines.findIndex((line) => line.html.includes('>alias<'))
+    );
+  });
 });

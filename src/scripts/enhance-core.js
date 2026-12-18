@@ -469,14 +469,59 @@ export function initProjectSearch() {
   }
 }
 
+/** Give every visible card in a multi-column grid the height of the tallest. */
+export function equalizeProjectCards(doc = document) {
+  doc.querySelectorAll('.projects-grid').forEach((grid) => {
+    const cards = [...grid.querySelectorAll('.project-card')].filter((card) => {
+      const slot = card.parentElement;
+      if (!(slot instanceof HTMLElement) || !(card instanceof HTMLElement)) return false;
+      return getComputedStyle(slot).display !== 'none' && getComputedStyle(card).display !== 'none';
+    });
+    cards.forEach((card) => {
+      card.style.minHeight = '';
+    });
+    if (cards.length < 2) return;
+    const columns = new Set(cards.map((card) => Math.round(card.getBoundingClientRect().left))).size;
+    if (columns < 2) return;
+    const tallest = cards.reduce(
+      (height, card) => Math.max(height, card.getBoundingClientRect().height),
+      0
+    );
+    if (tallest <= 0) return;
+    const minHeight = `${Math.ceil(tallest)}px`;
+    cards.forEach((card) => {
+      card.style.minHeight = minHeight;
+    });
+  });
+}
+
+export function initEqualProjectCards(doc = document, win = typeof window === 'undefined' ? undefined : window) {
+  const run = () => equalizeProjectCards(doc);
+  run();
+  doc.fonts?.ready.then(run);
+  win?.addEventListener('resize', run);
+}
+
 export function initHomeProjectsGrid() {
   const grid = document.querySelector('[data-home-projects-grid]');
   const expandBtn = document.querySelector('[data-home-projects-expand]');
   if (!grid || !expandBtn) return;
 
+  const moreLabel = expandBtn.getAttribute('data-label-more') || expandBtn.textContent || 'View more';
+  const lessLabel = expandBtn.getAttribute('data-label-less') || 'Show less';
+
   expandBtn.addEventListener('click', () => {
-    grid.setAttribute('data-expanded', '');
-    expandBtn.hidden = true;
+    const expanded = grid.hasAttribute('data-expanded');
+    if (expanded) {
+      grid.removeAttribute('data-expanded');
+      expandBtn.textContent = moreLabel;
+      expandBtn.setAttribute('aria-expanded', 'false');
+    } else {
+      grid.setAttribute('data-expanded', '');
+      expandBtn.textContent = lessLabel;
+      expandBtn.setAttribute('aria-expanded', 'true');
+    }
+    equalizeProjectCards(grid.ownerDocument);
   });
 }
 
@@ -892,13 +937,71 @@ export function initNavTabs(doc = document) {
   localStorage.removeItem(NAV_ORDER_KEY);
   syncMobileMenuNav(doc);
   initNavLinkClicks(doc);
-  initCloseTab(doc);
-
-  if (window.innerWidth > DESKTOP_MIN_WIDTH) {
-    initNavDragAndDrop(doc);
-  }
-
   initNavScrollSpy(doc);
+}
+
+/** @param {Document} doc */
+export function initStatusTooltips(doc = document) {
+  const triggers = doc.querySelectorAll('[data-tooltip]');
+  if (!triggers.length) return;
+
+  const tip = doc.createElement('div');
+  tip.className = 'project-status-tooltip';
+  tip.id = 'status-tooltip';
+  tip.setAttribute('role', 'tooltip');
+  doc.body.appendChild(tip);
+
+  /** @type {Element | null} */
+  let current = null;
+
+  const hide = () => {
+    tip.classList.remove('show', 'below');
+    tip.textContent = '';
+    current = null;
+  };
+
+  /** @param {Element} el */
+  const show = (el) => {
+    const text = el.getAttribute('data-tooltip') || '';
+    if (!text) return;
+    current = el;
+    tip.textContent = text;
+    tip.classList.remove('below');
+    tip.classList.add('show');
+    const rect = el.getBoundingClientRect();
+    const tipRect = tip.getBoundingClientRect();
+    const gap = 10;
+    let top = rect.top - tipRect.height - gap;
+    if (top < 8) {
+      top = rect.bottom + gap;
+      tip.classList.add('below');
+    }
+    const half = tipRect.width / 2;
+    const left = Math.min(Math.max(rect.left + rect.width / 2, half + 8), window.innerWidth - half - 8);
+    tip.style.left = `${left}px`;
+    tip.style.top = `${top}px`;
+  };
+
+  triggers.forEach((el) => {
+    el.addEventListener('pointerenter', () => show(el));
+    el.addEventListener('pointerleave', (event) => {
+      if (event.relatedTarget === tip) return;
+      if (current === el) hide();
+    });
+    el.addEventListener('focus', () => show(el));
+    el.addEventListener('blur', () => {
+      if (current === el) hide();
+    });
+  });
+
+  tip.addEventListener('pointerleave', (event) => {
+    if (event.relatedTarget === current) return;
+    hide();
+  });
+  doc.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') hide();
+  });
+  doc.addEventListener('scroll', hide, true);
 }
 
 export function bootEnhance() {
@@ -910,6 +1013,8 @@ export function bootEnhance() {
   initProjectImageLightbox();
   initCrmExperienceStat();
   initHomeProjectsGrid();
+  initEqualProjectCards();
+  initStatusTooltips();
   initCodeFolds();
   initNavTabs();
   initHeroTerminal(document, window, {

@@ -77,6 +77,32 @@ export const HOME_PROJECTS_DESKTOP_INITIAL = 9;
 /** Home page: max projects visible on mobile. */
 export const HOME_PROJECTS_MOBILE_LIMIT = 3;
 
+const COMMON_CARD_TECH = new Set(['PHP', 'JavaScript', 'SugarAI']);
+
+/**
+ * Tags that separate one project from the rest of the practice.
+ * Falls back to the stored list when filtering would leave the card blank.
+ * @param {string[]} [tech]
+ */
+export function distinctiveTech(tech = []) {
+  const rest = tech.filter((item) => !COMMON_CARD_TECH.has(item));
+  return rest.length > 0 ? rest : tech;
+}
+
+/**
+ * First two sentences of the writeup, for a card. No new claims.
+ * @param {Project} project
+ */
+export function projectCardLead(project) {
+  const text = (project.description || project.shortDescription || '').trim();
+  if (!text) return '';
+  const paragraph = text.split(/\n\s*\n/)[0].trim();
+  const parts = paragraph.split(/(?<=[.!?])\s+(?=[A-Z])/);
+  const two = parts.slice(0, 2).join(' ').trim();
+  if (!two) return paragraph;
+  return two.length <= 420 ? two : parts[0].trim();
+}
+
 /**
  * Most recent projects (newest first). On a detail page, includes the active
  * project when it falls outside the recent window.

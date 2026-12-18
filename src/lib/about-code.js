@@ -18,7 +18,7 @@ export function escapeHtml(value) {
  */
 
 /**
- * @param {{ name: string, roles?: string[], location?: string, skills?: string[], passion?: string }} about
+ * @param {{ name: string, alias?: string, roles?: string[], location?: string, skills?: string[], passion?: string }} about
  * @returns {AboutCodeLine[]}
  */
 export function buildAboutCodeLines(about) {
@@ -59,6 +59,15 @@ export function buildAboutCodeLines(about) {
     1,
     null
   );
+  if (about.alias) {
+    push(
+      'object-content',
+      `<span class="code-property">alias</span>: <span class="code-string">"${escapeHtml(about.alias)}"</span>,`,
+      false,
+      1,
+      null
+    );
+  }
 
   push(
     'object-content',

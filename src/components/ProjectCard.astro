@@ -1,7 +1,8 @@
 ---
 import {
   projectPath,
-  projectCardSummary,
+  projectCardLead,
+  distinctiveTech,
   projectYear,
   projectLogoPath,
   formatProjectStatus,
@@ -26,19 +27,16 @@ interface Props {
 
 const { project } = Astro.props;
 const year = projectYear(project);
-const summary = projectCardSummary(project);
+const summary = projectCardLead(project);
 const status = project.status || 'online';
+const statusLabel = formatProjectStatus(status);
 const logo = projectLogoPath(project);
+const tech = distinctiveTech(project.tech || []);
 ---
 
-<article class="project-card surface-card-interactive">
+<article class="project-card">
   <a class="project-card-link" href={projectPath(project)}>
     <div class="project-header">
-      <span
-        class={`project-status ${status}`}
-        title={formatProjectStatus(status)}
-        aria-label={`Status: ${formatProjectStatus(status)}`}
-      ></span>
       {
         logo ? (
           <img class="project-card-logo" src={logo} alt="" width="32" height="32" loading="lazy" />
@@ -55,29 +53,33 @@ const logo = projectLogoPath(project);
     </div>
     <div class="project-footer">
       <div class="project-tech">
-        {(project.tech || []).map((tech) => <span class="tech-tag">{tech}</span>)}
+        {tech.map((item) => <span class="tech-tag">{item}</span>)}
       </div>
-      <div class="project-metrics">
-        {
-          year != null && (
-            <div class="metric">
-              <span class="metric-label">When</span>
-              <span class="metric-value">{year}</span>
-            </div>
-          )
-        }
-        {
-          project.company && (
-            <div class="metric">
-              <span class="metric-label">Company</span>
-              <span class="metric-value">{project.company}</span>
-            </div>
-          )
-        }
+      <div class="project-footer-row">
+        <div class="project-metrics">
+          {
+            year != null && (
+              <div class="metric">
+                <span class="metric-label">When</span>
+                <span class="metric-value">{year}</span>
+              </div>
+            )
+          }
+          {
+            project.company && (
+              <div class="metric">
+                <span class="metric-label">Company</span>
+                <span class="metric-value">{project.company}</span>
+              </div>
+            )
+          }
+        </div>
+        <span
+          class={`project-status ${status}`}
+          data-tooltip={statusLabel}
+          aria-label={`Status: ${statusLabel}`}
+        ></span>
       </div>
-      <span class="view-logs-btn">
-        View project
-      </span>
     </div>
   </a>
 </article>
